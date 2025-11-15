@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Şafak Sayacı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="https://i.imgur.com/5mLwV2C.png">
+<link rel="apple-touch-icon" href="https://i.imgur.com/5mLwV2C.png">
+
+<style>
+body {
+    background-color: #111;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 80px;
+}
+#counter {
+    font-size: 70px;
+    font-weight: bold;
+}
+#message {
+    font-size: 25px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Şafak Sayacı</h1>
+<div id="counter">Hesaplanıyor...</div>
+<div id="message"></div>
+
+<script>
+// ------------------ AYARLAR ------------------
+const startDays = 42;
+const supportMessages = [
+    "Az kaldı, sabırla bekle!",
+    "Cennet seni bekliyor.",
+    "Güçlü kal, gün sayılıyor.",
+    "Her gün bir adım daha...",
+    "Sabırla devam et!",
+    "İnancını kaybetme.",
+    "Her gün bir nimet...",
+    "Azimle ilerle.",
+    "Umudunu kaybetme.",
+    "Küçük adımlar büyük fark yaratır.",
+    "Güzel günler yakında.",
+    "Her nefes bir armağan.",
+    "Sevgi ve huzur seni bekliyor.",
+    "Sabırlı ol, her şey yoluna girecek.",
+    "Dua etmeyi unutma.",
+    "Her gün yeni bir fırsat.",
+    "Az kaldı, dayan!",
+    "Cenneti hayal et.",
+    "Sevgiyle kal.",
+    "Güç senin içinde.",
+    "İyi şeyler yakında.",
+    "Huzur yakında.",
+    "Küçük mucizeler her gün.",
+    "Sabır meyvesini verecek.",
+    "Her gün değerli.",
+    "Umudunu kaybetme.",
+    "Az kaldı, sabırla...",
+    "Cennet yakın.",
+    "Güzel düşünceler seni bekliyor.",
+    "Motivasyonunu kaybetme.",
+    "Güçlü ol, az kaldı.",
+    "Her şey kontrolünde.",
+    "Sabır en iyi ilaç.",
+    "Dua et, inan.",
+    "Sevgi ve sabır.",
+    "Güzel günler geliyor.",
+    "Az kaldı, sabırla devam.",
+    "Her gün bir armağan.",
+    "İç huzurunu kaybetme.",
+    "Motivasyonun yüksek olsun.",
+    "Cennet seni bekliyor!"
+];
+// ---------------------------------------------
+
+const today = new Date();
+const finishDate = new Date();
+finishDate.setDate(today.getDate() + startDays);
+
+// Hoşgeldiniz mesajı
+alert("Hoşgeldiniz, cennet!");
+
+function updateCounter() {
+    const now = new Date();
+    const diff = finishDate - now;
+    const remainingDays = Math.ceil(diff / (1000*60*60*24));
+    
+    document.getElementById("counter").innerHTML = remainingDays <= 0 ? "ŞAFAK 0! 🎉" : "ŞAFAK " + remainingDays;
+    
+    const index = startDays - remainingDays;
+    if(index >= 0 && index < supportMessages.length){
+        document.getElementById("message").innerHTML = supportMessages[index];
+    } else {
+        document.getElementById("message").innerHTML = "";
+    }
+    
+    if (Notification.permission === "granted" && remainingDays > 0) {
+        const todayKey = "lastNotifyDay";
+        const lastNotify = localStorage.getItem(todayKey);
+        const todayDate = now.toDateString();
+        if (lastNotify !== todayDate) {
+            new Notification(`Şafak Sayacı`, {body: `${remainingDays} gün kaldı!`});
+            localStorage.setItem(todayKey, todayDate);
+        }
+    }
+}
+
+updateCounter();
+setInterval(updateCounter, 60*60*1000);
+
+if (Notification.permission !== "granted" && Notification.permission !== "denied") {
+    Notification.requestPermission();
+}
+</script>
+</body>
+</html>
